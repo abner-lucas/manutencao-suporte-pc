@@ -496,16 +496,67 @@
         ['Benchmark', 'termo', ['benchmark', 'Benchmark'], 'teste padronizado', 'Teste padronizado que mede o desempenho e dá uma nota comparável entre máquinas.'],
         ['JavaScript', 'termo', ['JavaScript'], 'linguagem dos sites', 'A linguagem de programação que roda nos sites.'],
         ['WebAssembly', 'termo', ['WebAssembly'], 'código rápido no navegador', 'Formato de código compilado que roda no navegador quase na velocidade de um programa instalado.']
-    ].map(function (x) {
+    ].map(montarSigla));
+    function montarSigla(x) {
         var fonte = '(?<![\\p{L}\\p{N}_])(?:' + x[2].join('|') + ')(?![\\p{L}\\p{N}_])';
         return congelar({ sigla: x[0], tipo: x[1], padroes: congelar(x[2]), curta: x[3], def: x[4], fonte: fonte });
-    }));
+    }
+
+    /* Siglas e termos do Manual do Instalador Técnico (Windows em máquina virtual). */
+    var SIGLAS_MANUAL = congelar([
+        ['SO', 'sigla', ['SO', 'SOs'], 'sistema operacional', 'Sistema Operacional: o programa principal do computador (Windows, Linux). Gerencia memória, processos, discos e faz a ponte entre o hardware e os aplicativos.'],
+        ['VM', 'sigla', ['VMs?'], 'máquina virtual', 'Máquina Virtual: um computador simulado por software, que roda dentro do computador real como se fosse outro computador.'],
+        ['ISO', 'sigla', ['ISO'], 'imagem de disco', 'Arquivo .iso: cópia exata de um DVD de instalação, num arquivo só. Na VM ele faz o papel do DVD no leitor.'],
+        ['CPU', 'sigla', ['CPUs?'], 'o processador', 'Unidade Central de Processamento: o processador. Na VM, você escolhe quantos núcleos dele ela pode usar.'],
+        ['RAM', 'sigla', ['RAM'], 'memória de trabalho', 'Memória de acesso aleatório: guarda o que está aberto agora. A VM usa uma fatia da RAM do computador real.'],
+        ['GHz', 'sigla', ['GHz'], 'gigahertz', 'Gigahertz: bilhões de ciclos por segundo. É a velocidade (clock) do processador.'],
+        ['MB · GB', 'sigla', ['MB', 'GB'], 'unidades de tamanho', 'Megabyte e gigabyte: 1 GB = 1024 MB. 4096 MB é o mesmo que 4 GB.'],
+        ['SSD', 'sigla', ['SSD'], 'disco rápido, sem peças móveis', 'Unidade de estado sólido: armazenamento em memória flash, bem mais rápido que o HD. Deixa a instalação mais curta.'],
+        ['HD', 'sigla', ['HDD', 'HD'], 'disco rígido', 'Disco rígido (HD ou HDD): pratos magnéticos girando. Mais lento que o SSD; ruído metálico é sinal de defeito.'],
+        ['VDI', 'sigla', ['VDI'], 'arquivo de disco do VirtualBox', 'VirtualBox Disk Image: o arquivo que guarda o disco da VM. Tudo o que você instala na VM fica dentro dele.'],
+        ['NAT', 'sigla', ['NAT'], 'internet compartilhada', 'Network Address Translation: modo de rede em que a VM usa a internet do computador real, sem configurar nada.'],
+        ['EFI · UEFI', 'sigla', ['UEFI', 'EFI'], 'firmware moderno', 'Firmware que inicia o computador, sucessor da BIOS. O Windows 11 exige UEFI; o VirtualBox liga sozinho para ele.'],
+        ['BIOS', 'sigla', ['BIOS'], 'firmware antigo', 'Sistema básico de entrada e saída: o firmware antigo que inicia o computador. Na BIOS/UEFI do PC real se liga a virtualização.'],
+        ['TPM', 'sigla', ['TPM'], 'chip de segurança', 'Trusted Platform Module: chip de segurança que o Windows 11 exige. O VirtualBox simula um TPM 2.0 para a VM.'],
+        ['VT-x · AMD-V', 'sigla', ['VT-x', 'AMD-V'], 'virtualização no processador', 'Recurso do processador (Intel VT-x, AMD-V) que permite rodar VMs com bom desempenho. Precisa estar ligado na BIOS/UEFI.'],
+        ['USB', 'sigla', ['USB'], 'porta universal', 'Porta universal: pendrives, mouses, teclados.'],
+        ['PDF', 'sigla', ['PDF'], 'documento final', 'Formato de documento que abre igual em qualquer computador ou celular. É o formato de entrega do manual.'],
+        ['CMD', 'sigla', ['CMD'], 'Prompt de Comando', 'Prompt de Comando do Windows: a janela preta onde se digitam comandos.'],
+        ['ABNT2', 'sigla', ['ABNT2'], 'teclado brasileiro', 'Layout de teclado brasileiro, com a tecla Ç. Escolher outro troca a posição de acentos e símbolos.'],
+        ['Hypervisor', 'termo', ['[Hh]ypervisor', '[Hh]ipervisor'], 'quem cria as VMs', 'Programa que cria e controla máquinas virtuais. O VirtualBox é um hypervisor tipo 2: instalado como um programa comum.'],
+        ['Hospedeiro', 'termo', ['[Hh]ospedeiros?'], 'o computador real', 'O computador real, onde o VirtualBox está instalado. Ele empresta processador, memória e disco para a VM.'],
+        ['Adicionais para Convidado', 'termo', ['Adicionais para Convidado'], 'drivers da VM', 'Pacote de drivers do VirtualBox para dentro da VM: libera resolução de tela maior, mouse integrado e área de transferência compartilhada.'],
+        ['Convidado', 'termo', ['[Cc]onvidados?'], 'o sistema dentro da VM', 'O sistema operacional instalado dentro da VM (aqui, o Windows).'],
+        ['Snapshot', 'termo', ['[Ss]napshots?'], 'ponto de restauração da VM', 'Foto do estado da VM. Se algo der errado depois, você volta para ela em segundos.'],
+        ['Malware', 'termo', ['[Mm]alwares?'], 'programa malicioso', 'Programa malicioso: vírus, cavalo de Troia, spyware, minerador escondido.'],
+        ['Firmware', 'termo', ['[Ff]irmware'], 'programa da placa-mãe', 'Programa gravado na placa-mãe que liga o computador antes do sistema (BIOS ou UEFI).']
+    ].map(montarSigla));
+
+    /*
+     * Ficha da equipe (Manual do Instalador Técnico): as matrículas geram um código
+     * fixo e os valores que precisam aparecer nas capturas de tela. Mesmas matrículas,
+     * em qualquer ordem, dão a mesma ficha; equipes diferentes dão fichas diferentes.
+     */
+    var LETRAS_FICHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // sem 0/O, 1/I/L
+    function fichaVM(texto) {
+        var mats = (String(texto || '').match(/\d{4,}/g) || []).filter(function (m, i, a) { return a.indexOf(m) === i; }).sort();
+        if (!mats.length) return null;
+        var h = 2166136261;
+        mats.join('|').split('').forEach(function (c) { h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; });
+        var cod = '', x = h;
+        for (var i = 0; i < 4; i++) { cod += LETRAS_FICHA[x % LETRAS_FICHA.length]; x = Math.floor(x / LETRAS_FICHA.length); }
+        return congelar({
+            matriculas: congelar(mats), codigo: cod,
+            vm: 'MIT-' + cod, pc: 'PC-' + cod,
+            discoGB: 64 + (h % 9) * 2 // 64 a 80 GB: sempre dentro do mínimo do Windows 11
+        });
+    }
 
     /** Siglas e termos presentes no texto, na ordem em que aparecem pela primeira vez. */
-    function encontrarSiglas(texto, tipos) {
+    function encontrarSiglas(texto, tipos, lista) {
         texto = String(texto || '');
         var achados = [];
-        SIGLAS.forEach(function (s) {
+        (lista || SIGLAS).forEach(function (s) {
             if (tipos && tipos.indexOf(s.tipo) === -1) return;
             var m = new RegExp(s.fonte, 'u').exec(texto);
             if (m) achados.push({ s: s, pos: m.index });
@@ -521,6 +572,7 @@
         removerUltima: removerUltima, analisarDisco: analisarDisco,
         TERMOS: TERMOS, CATEGORIAS: CATEGORIAS, buscarTermos: buscarTermos,
         mediana: mediana, diferencaPct: diferencaPct,
-        SIGLAS: SIGLAS, encontrarSiglas: encontrarSiglas
+        SIGLAS: SIGLAS, encontrarSiglas: encontrarSiglas,
+        SIGLAS_MANUAL: SIGLAS_MANUAL, fichaVM: fichaVM
     };
 });

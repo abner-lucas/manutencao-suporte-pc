@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual do Instalador Técnico · Manutenção e Suporte de Computadores</title>
+    <meta name="description" content="Atividade avaliativa: instalar o Windows numa máquina virtual do VirtualBox e transformar a prática num manual digital em PDF, com capturas próprias, comandos pós-instalação e boas práticas.">
+    <meta name="theme-color" content="#eceee6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#08100c" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d3326'/%3E%3Crect x='6' y='8' width='20' height='14' rx='2' fill='none' stroke='%23c6ff5a' stroke-width='2'/%3E%3Crect x='10' y='12' width='12' height='6' rx='1' fill='%23e3914f'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try {
+                var salvo = localStorage.getItem('msc:tema');
+                var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+                d.dataset.tema = escuro ? 'escuro' : 'claro';
+            } catch (e) { d.dataset.tema = 'claro'; }
+            d.dataset.visitado = '';
+            d.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2026.12.05a">
+    <link rel="stylesheet" href="../disciplina/disciplina.css?v=2026.12.05a">
+    <link rel="stylesheet" href="manual.css?v=2026.12.05a">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../" class="marca" aria-label="Voltar ao portal de Manutenção e Suporte">
+                <svg class="marca-chip" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="8" y="8" width="16" height="16" rx="3" />
+                    <path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4" />
+                    <circle cx="16" cy="16" r="2.6" />
+                </svg>
+                <span class="marca-texto">Manutenção <em>&amp; Suporte</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções da atividade">
+                <a href="../disciplina/" class="menu-voltar">← Disciplina</a>
+                <a href="#ficha">Ficha</a>
+                <a href="#pratica" data-grupo=".fase">Prática</a>
+                <a href="#manual">Manual</a>
+                <a href="#entrega">Entrega</a>
+                <a href="#siglas">Siglas</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8" /><path d="M7 6.3a7.5 7.5 0 1 0 10 0" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ============ ABERTURA: um computador dentro do computador ============ -->
+        <section class="d-abertura mi-abertura" aria-labelledby="titulo-mi">
+            <div class="secao-inner d-abertura-grade">
+                <div>
+                    <p class="kicker entra" style="--atraso: .05s"><a href="../">Portal</a> / <a href="../disciplina/">disciplina</a> / atividade avaliativa</p>
+                    <h1 id="titulo-mi" class="d-titulo entra" style="--atraso: .12s">Manual do <em>Instalador</em> Técnico</h1>
+                    <p class="mi-pergunta entra" style="--atraso: .22s">Você instala o Windows numa máquina virtual e depois ensina <strong>outra pessoa</strong> a fazer o mesmo.</p>
+                    <p class="d-ementa entra" style="--atraso: .3s">
+                        O produto é um manual digital em PDF, com a sua identidade visual, capturas de tela da sua própria
+                        instalação, comandos pós-instalação e cuidados com o hardware. Cada equipe tem uma ficha com
+                        valores só dela, que aparecem nas capturas.
+                    </p>
+                    <div class="d-acoes entra" style="--atraso: .4s">
+                        <a class="botao botao-cheio" href="#ficha">Gerar a ficha da equipe <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
+                        <a class="botao botao-linha" href="#manual">Ver os capítulos</a>
+                    </div>
+                </div>
+
+                <!-- três camadas: computador real › VirtualBox › instalador do Windows -->
+                <figure class="camadas entra" style="--atraso: .3s" aria-labelledby="camadas-legenda">
+                    <div class="cam-host">
+                        <p class="cam-rot"><span>computador real</span><span>hospedeiro</span></p>
+                        <div class="cam-vbox">
+                            <p class="cam-barra"><i></i><i></i><i></i><span>VirtualBox · <b data-ficha="vm">MIT-????</b></span></p>
+                            <div class="cam-vm">
+                                <p class="cam-rot"><span>máquina virtual</span><span>convidado</span></p>
+                                <div class="cam-setup">
+                                    <svg class="cam-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z" /></svg>
+                                    <p class="cam-txt">Instalando o Windows</p>
+                                    <div class="cam-progresso"><span></span></div>
+                                    <p class="cam-pct" aria-hidden="true"><span class="cam-pct-n"></span> concluído</p>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="cam-recursos" aria-label="Recursos emprestados para a VM">
+                            <li><b>4096 MB</b> de RAM</li>
+                            <li><b>2</b> núcleos</li>
+                            <li><b data-ficha="disco">64 a 80</b> GB de disco</li>
+                        </ul>
+                    </div>
+                    <figcaption id="camadas-legenda">O VirtualBox empresta uma fatia do computador real para a VM. O Windows lá dentro acha que tem um computador só para ele.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============ PERCURSO ============ -->
+        <section class="secao d-secao" aria-labelledby="titulo-percurso">
+            <div class="secao-inner">
+                <header class="cabeca">
+                    <span class="cabeca-n" aria-hidden="true">00</span>
+                    <h2 id="titulo-percurso" data-palavras>Da ISO ao <em>PDF</em></h2>
+                    <p class="cabeca-lede">Primeiro você faz a instalação de verdade, capturando as telas. Depois transforma a prática em manual.</p>
+                </header>
+                <ol class="percurso">
+                    <li><a href="#ficha"><b>1</b><span>Gere a ficha</span><small>código e valores da equipe</small></a></li>
+                    <li><a href="#pratica"><b>2</b><span>Instale e capture</span><small>ISO, VM, Windows, comandos</small></a></li>
+                    <li><a href="#manual"><b>3</b><span>Escreva o manual</span><small>7 capítulos, 6 páginas ou mais</small></a></li>
+                    <li><a href="#entrega"><b>4</b><span>Entregue o PDF</span><small>tarefa no SIGAA</small></a></li>
+                </ol>
+                <details class="mi-antes revela">
+                    <summary>O que você precisa ter antes de começar</summary>
+                    <ul>
+                        <li><b>Um computador com Windows</b>, com pelo menos <b>8 GB de RAM</b> e <b>30 GB livres</b> no disco. A VM usa 4 GB de RAM; o resto é para o computador real continuar funcionando.</li>
+                        <li><b>O VirtualBox instalado.</b> Se não estiver e você não tiver a senha de administrador desse computador, faça a prática em outro (o seu, por exemplo).</li>
+                        <li><b>Virtualização ligada.</b> Aperte <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> › aba <b>Desempenho</b> › <b>CPU</b>. Embaixo do gráfico deve aparecer <span class="tela-txt">Virtualização: Habilitado</span>. Se aparecer <span class="tela-txt">Desabilitado</span>, ela precisa ser ligada na BIOS/UEFI do computador (opção Intel VT-x, AMD-V ou SVM).</li>
+                        <li><b>Internet</b> para baixar a ISO (cerca de 6 a 7 GB) e <b>cerca de 1 hora</b> para a prática. Pode usar o computador enquanto o Windows instala.</li>
+                    </ul>
+                </details>
+            </div>
+        </section>
+
+        <div class="mi-div" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <!-- ============ FICHA DA EQUIPE ============ -->
+        <section id="ficha" class="secao d-secao" aria-labelledby="titulo-ficha">
+            <div class="secao-inner">
+                <header class="cabeca">
+                    <span class="cabeca-n" aria-hidden="true">01</span>
+                    <h2 id="titulo-ficha" data-palavras>Ficha da <em>equipe</em></h2>
+                    <p class="cabeca-lede">As matrículas geram um código e três valores. Eles entram na sua VM e aparecem nas suas capturas: é assim que cada manual prova que a instalação é sua.</p>
+                </header>
+                <div class="ficha-grade">
+                    <form class="ficha-form revela" id="ficha-form" autocomplete="off">
+                        <label for="ficha-mats">Matrículas de todos os integrantes</label>
+                        <textarea id="ficha-mats" rows="3" inputmode="numeric" placeholder="202312345, 202398765"></textarea>
+                        <p class="ficha-ajuda">Separe por vírgula ou espaço. Todos da equipe digitam as mesmas matrículas e recebem a mesma ficha, em qualquer ordem.</p>
+                        <button class="botao botao-cheio" type="submit">Gerar ficha</button>
+                        <p class="ficha-erro" id="ficha-erro" role="alert"></p>
+                    </form>
+                    <div class="ficha-cartao revela" id="ficha-cartao" aria-live="polite">
+                        <p class="ficha-topo"><span>FICHA DE INSTALAÇÃO</span><span>código</span></p>
+                        <p class="ficha-cod" data-ficha="codigo">????</p>
+                        <dl class="ficha-vals">
+                            <div><dt>Nome da VM <small>no VirtualBox</small></dt><dd data-ficha="vm">MIT-????</dd></div>
+                            <div><dt>Tamanho do disco <small>disco virtual</small></dt><dd><span data-ficha="disco">??</span> GB</dd></div>
+                            <div><dt>Nome do computador <small>no Windows instalado</small></dt><dd data-ficha="pc">PC-????</dd></div>
+                            <div><dt>Arquivo de entrega</dt><dd><span data-ficha="vm">MIT-????</span>_manual.pdf</dd></div>
+                        </dl>
+                        <p class="ficha-pe" id="ficha-mats-txt">digite as matrículas para gerar</p>
+                    </div>
+                </div>
+                <p class="ficha-nota revela">Onde cada valor aparece: o <b>nome da VM</b> e o <b>tamanho do disco</b> na tela de resumo do VirtualBox (capítulo 4); o <b>nome do computador</b> no comando <code>hostname</code> e em <b>Configurações › Sistema › Sobre</b> (capítulo 5); o <b>código</b> na capa do manual. Capturas sem esses valores não contam como capturas da sua instalação.</p>
+            </div>
+        </section>
+
+        <div class="mi-div" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <!-- ============ PRÁTICA ============ -->
+        <section id="pratica" class="secao d-secao" aria-labelledby="titulo-pratica">
+            <div class="secao-inner">
+                <header class="cabeca">
+                    <span class="cabeca-n" aria-hidden="true">02</span>
+                    <h2 id="titulo-pratica" data-palavras>Instale e <em>capture</em></h2>
+                    <p class="cabeca-lede">Faça a instalação inteira. Sempre que aparecer o ícone de câmera, capture a tela: é material para o manual.</p>
+                </header>
+                <aside class="captura-como revela">
+                    <p class="cc-tit"><span class="cam-ico" aria-hidden="true"></span> Como capturar</p>
+                    <p><b>Dentro da VM:</b> na janela da VM, menu <b>Exibir › Capturar Tela...</b> (salva um arquivo .png). O VirtualBox pergunta onde salvar.</p>
+                    <p><b>Fora da VM</b> (VirtualBox, site da Microsoft): <kbd><svg class="k-win" viewBox="0 0 24 24" role="img" aria-label="Windows"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z" /></svg></kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>, arraste sobre a área e cole no manual com <kbd>Ctrl</kbd> + <kbd>V</kbd>.</p>
+                    <p><b>Mouse preso na VM?</b> Aperte o <kbd>Ctrl</kbd> da <b>direita</b> (a "tecla do hospedeiro") para devolver o mouse ao computador real.</p>
+                </aside>
+            </div>
+
+            <!-- FASE A: ISO -->
+            <article id="fase-iso" class="fase secao-inner" aria-labelledby="t-fase-iso">
+                <header class="fase-cabeca"><p class="fase-n">A</p><div><h3 id="t-fase-iso">Baixar a ISO oficial</h3><p>A ISO é o "DVD de instalação" em forma de arquivo. Só a do site da Microsoft é garantidamente limpa.</p></div></header>
+                <ol class="passos">
+                    <li>
+                        <p class="p-faz">Acesse <a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer">o download do Windows 11 no site da Microsoft<span class="sr-only"> (abre em nova aba)</span></a> e role até a seção <span class="tela-txt">Baixar imagem de disco (ISO) do Windows 11 para dispositivos x64</span>.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Na lista, escolha <span class="tela-txt">Windows 11 (multi-edition ISO for x64 devices)</span> e clique em <b>Baixar agora</b>.</p>
+                        <p class="p-ve">Aparece uma nova lista: o idioma do produto.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Escolha <span class="tela-txt">Português (Brasil)</span>, clique em <b>Confirmar</b> e depois no botão <b>64-bit Download</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <p class="p-ve">O download começa: um arquivo <code>Win11_..._BrazilianPortuguese_x64.iso</code> com cerca de 6 a 7 GB. O link vale por 24 horas.</p>
+                    </li>
+                </ol>
+                <details class="socorro"><summary>Não funcionou?</summary>
+                    <p>Se o site mostrar a <b>Ferramenta de Criação de Mídia</b> em vez da lista, você provavelmente está no celular ou o site detectou outro sistema: tente pelo navegador de um computador com Windows. Download interrompido? Comece de novo: um arquivo .iso pela metade não instala.</p>
+                </details>
+            </article>
+
+            <!-- FASE B: VM -->
+            <article id="fase-vm" class="fase secao-inner" aria-labelledby="t-fase-vm">
+                <header class="fase-cabeca"><p class="fase-n">B</p><div><h3 id="t-fase-vm">Criar a máquina virtual</h3><p>Aqui você decide quanto do computador real a VM pode usar. Os valores vêm da sua ficha.</p></div></header>
+                <p class="nota-versao">Nomes do VirtualBox 7. Algumas telas do assistente ficam em inglês mesmo com o programa em português: por isso os dois nomes aparecem.</p>
+                <ol class="passos">
+                    <li>
+                        <p class="p-faz">Abra o VirtualBox e clique em <b>Máquina › Novo...</b> (ou no botão <b>Novo</b>).</p>
+                        <p class="p-ve">Abre o assistente de nova máquina virtual.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Preencha a primeira tela:</p>
+                        <ul class="campos">
+                            <li><span class="tela-txt">Nome</span> (<span class="tela-txt">Name</span>): <span class="alvo" data-ficha="vm">MIT-????</span></li>
+                            <li><span class="tela-txt">Imagem ISO</span> (<span class="tela-txt">ISO Image</span>): abra a setinha, <b>Outro...</b> e escolha o arquivo .iso baixado.</li>
+                            <li><span class="tela-txt">Edição</span> (<span class="tela-txt">Edition</span>): <b>Windows 11 Pro</b>.</li>
+                            <li>Marque <span class="tela-txt">Skip Unattended Installation</span> (pular instalação desassistida).</li>
+                        </ul>
+                        <p class="p-ve">O VirtualBox preenche <span class="tela-txt">Tipo: Microsoft Windows</span> e <span class="tela-txt">Versão: Windows 11 (64-bit)</span> sozinho.</p>
+                        <p class="p-porque"><b>Por que pular a instalação desassistida?</b> Se ela ficar ligada, o VirtualBox instala o Windows sozinho e você não vê, nem captura, as telas do instalador.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Clique em <b>Próximo</b>. Na tela de hardware:</p>
+                        <ul class="campos">
+                            <li><span class="tela-txt">Base Memory</span> (memória base): <span class="alvo">4096 MB</span>. A barra deve ficar na faixa <b>verde</b>.</li>
+                            <li><span class="tela-txt">Processors</span> (processadores): <span class="alvo">2</span>.</li>
+                            <li><span class="tela-txt">Enable EFI</span>: deixe <b>marcado</b>. O Windows 11 exige UEFI.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p class="p-faz">Clique em <b>Próximo</b>. Na tela do disco, deixe <span class="tela-txt">Create a Virtual Hard Disk Now</span> (criar um disco rígido virtual agora) e ajuste o tamanho para <span class="alvo"><span data-ficha="disco">??</span>,00 GB</span>. Deixe <b>desmarcado</b> <span class="tela-txt">Pré-alocar Tamanho Total</span> (<span class="tela-txt">Pre-allocate Full Size</span>).</p>
+                        <p class="p-porque">Desmarcado, o disco é <b>dinamicamente alocado</b>: o arquivo .vdi começa pequeno e só cresce conforme a VM usa espaço. Depois de instalado, o Windows ocupa uns 20 a 25 GB reais.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Clique em <b>Próximo</b>. Confira a tela de resumo e clique em <b>Finalizar</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <p class="p-ve">O resumo mostra o nome <span data-ficha="vm">MIT-????</span>, 4096 MB, 2 processadores e o disco de <span data-ficha="disco">??</span> GB. Essa é a captura que prova a sua VM no capítulo 4.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Selecione a VM na lista e clique em <b>Configurações › Rede</b>. Em <span class="tela-txt">Adaptador 1</span>, confira <span class="tela-txt">Conectado a: NAT</span>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <p class="p-ve">NAT já vem marcado: a VM usa a internet do computador real. Não mude nada, só capture e feche com <b>OK</b>.</p>
+                    </li>
+                </ol>
+                <details class="socorro"><summary>Não funcionou?</summary>
+                    <p><b>A barra de memória fica vermelha em 4096 MB:</b> o computador real tem pouca RAM. Use outro computador; com menos memória o Windows 11 não instala.</p>
+                    <p><b>Erro com "VT-x" ou "AMD-V" ao iniciar:</b> a virtualização está desligada na BIOS/UEFI (veja "O que você precisa ter antes de começar").</p>
+                    <p><b>O tamanho do disco não aceita o valor exato:</b> digite o número na caixa ao lado da barra em vez de arrastar.</p>
+                </details>
+            </article>
+
+            <!-- FASE C: Windows -->
+            <article id="fase-win" class="fase secao-inner" aria-labelledby="t-fase-win">
+                <header class="fase-cabeca"><p class="fase-n">C</p><div><h3 id="t-fase-win">Instalar o Windows</h3><p>A VM liga pela ISO, como um computador ligando por um DVD. Anote a hora em que começar e a hora em que terminar: o tempo de instalação vai para o capítulo 5.</p></div></header>
+                <ol class="passos">
+                    <li>
+                        <p class="p-faz">Selecione a VM e clique em <b>Iniciar</b> (seta verde). Se aparecer <span class="tela-txt">Press any key to boot from CD or DVD...</span>, clique dentro da janela e aperte qualquer tecla <b>rápido</b>.</p>
+                        <p class="p-ve">Depois de alguns segundos surge o instalador do Windows.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Idioma: confira <span class="tela-txt">Português (Brasil)</span> e clique em <b>Avançar</b>. Teclado: escolha <span class="tela-txt">Português (Brasil ABNT2)</span> e <b>Avançar</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <p class="p-porque">É o ABNT2 que tem a tecla Ç. Com outro layout, acentos e símbolos mudam de lugar.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Em <span class="tela-txt">Selecionar opção de instalação</span>, marque <b>Instalar o Windows 11</b>, marque a caixa de concordância e clique em <b>Avançar</b>.</p>
+                        <p class="p-porque">Pode concordar sem medo: "tudo será excluído" vale para o disco <b>virtual</b>, que está vazio. Nada do computador real é apagado.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Em <span class="tela-txt">Chave do produto</span>, clique em <b>Não tenho uma chave de produto</b>. Em <span class="tela-txt">Selecionar imagem</span>, escolha <b>Windows 11 Pro</b> e <b>Avançar</b>. Nos termos de licença, <b>Aceitar</b>.</p>
+                        <p class="p-ve">O Windows funciona sem ativar; só algumas personalizações ficam bloqueadas.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Em <span class="tela-txt">Selecione o local para instalar o Windows 11</span>, clique em <span class="tela-txt">Espaço Não Alocado da Unidade 0</span> e em <b>Avançar</b>. Depois, <b>Instalar</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <p class="p-ve">A unidade 0 tem o tamanho da sua ficha (<span data-ficha="disco">??</span> GB). O instalador cria sozinho as partições que precisa.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Espere. A VM reinicia algumas vezes sozinha: não aperte nenhuma tecla quando ela voltar.</p>
+                        <p class="p-ve">Leva de 15 a 40 minutos, mais rápido se o computador real tiver SSD. Você pode usar o computador real enquanto isso.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Configuração inicial: país <b>Brasil</b>, teclado <b>Português (Brasil ABNT2)</b>, segundo layout <b>Ignorar</b>. Quando pedir o nome do dispositivo, digite <span class="alvo" data-ficha="pc">PC-????</span>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <p class="p-ve">Para a conta, use uma conta Microsoft ou, no Windows 11 Pro, <b>Configurar para trabalho ou escola › Opções de entrada › Ingressar no domínio</b>, que cria um usuário local só com nome e senha.</p>
+                    </li>
+                </ol>
+                <details class="socorro"><summary>Não funcionou?</summary>
+                    <p><b>Apareceu "Este PC não pode executar o Windows 11":</b> a VM foi criada sem EFI ou com menos de 4096 MB ou 64 GB. Desligue a VM, confira em <b>Configurações › Sistema</b> e tente de novo.</p>
+                    <p><b>O instalador pediu "Instalar agora" e "Personalizada: instalar apenas o Windows (avançado)":</b> é o instalador antigo, de outra versão da ISO. Os passos são os mesmos: escolha <b>Personalizada</b> e o espaço não alocado.</p>
+                    <p><b>Não pediu o nome do dispositivo:</b> depois de instalar, abra <b>Configurações › Sistema › Sobre › Renomear este PC</b>, digite <span data-ficha="pc">PC-????</span> e reinicie.</p>
+                    <p><b>A VM voltou para a tela do instalador depois de reiniciar:</b> você apertou uma tecla no "Press any key". Desligue a VM e ligue de novo sem apertar nada.</p>
+                </details>
+            </article>
+
+            <!-- FASE D: pós-instalação -->
+            <article id="fase-pos" class="fase secao-inner" aria-labelledby="t-fase-pos">
+                <header class="fase-cabeca"><p class="fase-n">D</p><div><h3 id="t-fase-pos">Depois de instalar</h3><p>Deixe a VM confortável de usar e prove, com comandos, que a instalação está íntegra.</p></div></header>
+                <ol class="passos">
+                    <li>
+                        <p class="p-faz">Na janela da VM, menu <b>Dispositivos › Inserir imagem de CD dos Adicionais para Convidado...</b> Dentro do Windows, abra o <b>Explorador de Arquivos › Este Computador</b>, abra a unidade de CD <span class="tela-txt">VirtualBox Guest Additions</span> e dê dois cliques em <code>VBoxWindowsAdditions.exe</code>. Clique em <b>Avançar</b> até o fim e reinicie.</p>
+                        <p class="p-ve">Depois de reiniciar, a tela se ajusta ao tamanho da janela e o mouse passa livre entre a VM e o computador real.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Clique em <b>Iniciar</b>, digite <code>cmd</code> e aperte <kbd>Enter</kbd>. No Prompt de Comando, rode, um de cada vez:</p>
+                        <div class="terms">
+                            <div class="term" data-ordem="1º"><p class="term-barra"><span>Prompt de Comando</span><button type="button" class="copiar">copiar</button></p><pre><code>hostname</code></pre></div>
+                            <div class="term" data-ordem="2º"><p class="term-barra"><span>Prompt de Comando</span><button type="button" class="copiar">copiar</button></p><pre><code>systeminfo</code></pre></div>
+                        </div>
+                        <p class="p-explica"><code>hostname</code> mostra o nome do computador: tem que ser <span data-ficha="pc">PC-????</span>. <code>systeminfo</code> lista o sistema, a versão, a memória e o processador que a VM enxerga. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <figure class="saida">
+<pre>C:\Users\aluno&gt;hostname
+<mark data-ficha="pc">PC-????</mark>
+
+C:\Users\aluno&gt;systeminfo
+Nome do host:                  <mark data-ficha="pc">PC-????</mark>
+Nome do sistema operacional:   Microsoft Windows 11 Pro
+Memória física total:          4.095 MB</pre>
+                            <figcaption>trecho de exemplo · a saída do systeminfo é bem mais longa</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <p class="p-faz">Feche o <code>cmd</code>. Clique em <b>Iniciar</b>, digite <code>cmd</code>, clique com o botão direito em <b>Prompt de Comando</b> e escolha <b>Executar como administrador</b> › <b>Sim</b>. Rode, um de cada vez:</p>
+                        <div class="terms">
+                            <div class="term" data-ordem="1º"><p class="term-barra"><span>Administrador: Prompt de Comando</span><button type="button" class="copiar">copiar</button></p><pre><code>sfc /scannow</code></pre></div>
+                            <div class="term" data-ordem="2º"><p class="term-barra"><span>Administrador: Prompt de Comando</span><button type="button" class="copiar">copiar</button></p><pre><code>chkdsk C:</code></pre></div>
+                        </div>
+                        <p class="p-explica"><code>sfc</code> é o Verificador de Arquivos do Sistema; <code>/scannow</code> manda verificar agora e consertar arquivos do Windows corrompidos. <code>chkdsk C:</code> confere o sistema de arquivos do disco C: só lendo, sem consertar (o conserto, <code>/f</code>, exige reiniciar). Dentro da VM você é administrador, então não precisa de senha. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <figure class="saida">
+<pre>Verificação 100% concluída.
+<mark>A Proteção de Recursos do Windows não encontrou nenhuma violação de integridade.</mark></pre>
+                            <figcaption>resultado esperado do sfc numa instalação nova · leva de 5 a 15 minutos</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <p class="p-faz">Na janela da VM, menu <b>Máquina › Criar Snapshot...</b>, nome <code>instalado limpo</code>, <b>OK</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <p class="p-ve">O snapshot guarda a VM como está. Se algo quebrar depois, você volta a esse ponto em segundos.</p>
+                    </li>
+                    <li>
+                        <p class="p-faz">Desligue pelo Windows: <b>Iniciar › Ligar/Desligar › Desligar</b>.</p>
+                        <p class="p-porque">Fechar a janela da VM no X e escolher "desligar a máquina" equivale a puxar o cabo da tomada: pode corromper o disco virtual.</p>
+                    </li>
+                </ol>
+            </article>
+        </section>
+
+        <div class="mi-div" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <!-- ============ O MANUAL ============ -->
+        <section id="manual" class="secao d-secao" aria-labelledby="titulo-manual">
+            <div class="secao-inner">
+                <header class="cabeca">
+                    <span class="cabeca-n" aria-hidden="true">03</span>
+                    <h2 id="titulo-manual" data-palavras>Escreva o <em>manual</em></h2>
+                    <p class="cabeca-lede">Escreva para alguém que nunca instalou um sistema. Visual livre, conteúdo fixo: os capítulos abaixo, nesta ordem, com a sua identidade visual.</p>
+                </header>
+
+                <div class="produto revela">
+                    <div><b>PDF</b><span>feito no Canva, Word, PowerPoint, Google Docs ou o que preferir, exportado em PDF</span></div>
+                    <div><b>6+</b><span>páginas, no mínimo, contando a capa</span></div>
+                    <div><b>Suas</b><span>capturas da sua instalação, com ícones e linguagem simples</span></div>
+                </div>
+
+                <ol class="capitulos">
+                    <li class="cap revela"><details><summary><span class="cap-n">capa</span><span class="cap-t">Capa</span></summary>
+                        <ul><li>Título do manual, nome da equipe ou dos integrantes e o código <span class="alvo" data-ficha="vm">MIT-????</span>.</li></ul>
+                    </details></li>
+                    <li class="cap revela"><details><summary><span class="cap-n">1</span><span class="cap-t">Introdução</span></summary>
+                        <ul>
+                            <li>O que é um sistema operacional.</li>
+                            <li>Por que instalar numa máquina virtual (segurança, testes, vários sistemas no mesmo computador).</li>
+                            <li>Breve apresentação do Oracle VM VirtualBox: o que é um hypervisor tipo 2.</li>
+                        </ul>
+                    </details></li>
+                    <li class="cap revela"><details><summary><span class="cap-n">2</span><span class="cap-t">Requisitos mínimos</span></summary>
+                        <ul>
+                            <li>Configurações básicas para rodar o Windows: processador, RAM e espaço em disco, numa tabela.</li>
+                            <li>A diferença entre o requisito do Windows e o que o computador real precisa ter <b>a mais</b> para emprestar à VM.</li>
+                            <li>Diferença entre sistema físico e virtual, com um esquema desenhado por vocês (hospedeiro › hypervisor › convidado).</li>
+                        </ul>
+                        <p class="cap-dica">Use os requisitos oficiais do Windows 11 (veja as fontes no fim da página) e mantenha os números iguais em todo o manual: se a tabela diz 64 GB, nenhum passo pode dizer 60 GB.</p>
+                    </details></li>
+                    <li class="cap revela"><details><summary><span class="cap-n">3</span><span class="cap-t">Download da ISO oficial</span></summary>
+                        <ul>
+                            <li>O que é um arquivo .iso.</li>
+                            <li>Como acessar o site da Microsoft e baixar com segurança, passo a passo, com captura.</li>
+                            <li>Cuidados com sites não confiáveis: por que uma ISO modificada é perigosa.</li>
+                        </ul>
+                    </details></li>
+                    <li class="cap revela"><details><summary><span class="cap-n">4</span><span class="cap-t">Criação da máquina virtual</span></summary>
+                        <ul>
+                            <li>Como instalar o Oracle VM VirtualBox.</li>
+                            <li>Configurações principais: nome, memória, processadores, disco virtual (dinamicamente alocado) e placa de rede (NAT).</li>
+                            <li>Capturas das etapas, incluindo o resumo com <span class="alvo" data-ficha="vm">MIT-????</span> e <span class="alvo"><span data-ficha="disco">??</span> GB</span>.</li>
+                        </ul>
+                    </details></li>
+                    <li class="cap revela"><details><summary><span class="cap-n">5</span><span class="cap-t">Instalação do Windows</span></summary>
+                        <ul>
+                            <li>Etapas da instalação, ilustradas com as suas capturas.</li>
+                            <li>Escolha de idioma, layout de teclado e disco.</li>
+                            <li>Tempo de instalação: o que vocês mediram (hora de início e fim) e de que ele depende.</li>
+                            <li>Primeiras configurações e comandos pós-instalação, cada um explicado, com a captura do <code>hostname</code> mostrando <span class="alvo" data-ficha="pc">PC-????</span>.</li>
+                        </ul>
+                    </details></li>
+                    <li class="cap revela"><details><summary><span class="cap-n">6</span><span class="cap-t">Boas práticas técnicas</span></summary>
+                        <ul>
+                            <li>Cuidados com arquivos corrompidos e com pendrives suspeitos.</li>
+                            <li>Snapshots, desligamento correto, espaço livre no disco real e outras práticas que vocês considerarem importantes.</li>
+                            <li>Cuidados com o hardware: ventilação, energia estável, sinais de disco com defeito.</li>
+                        </ul>
+                    </details></li>
+                    <li class="cap revela"><details><summary><span class="cap-n">7</span><span class="cap-t">Créditos e participação</span></summary>
+                        <ul>
+                            <li>Nome dos integrantes e o papel de cada um (redator, pesquisador, designer, organizador...), dizendo o que cada um fez.</li>
+                            <li>Ferramentas utilizadas: onde o manual foi feito, de onde vieram ícones e imagens.</li>
+                        </ul>
+                    </details></li>
+                </ol>
+
+                <div class="evite revela">
+                    <h3>O que derruba um manual</h3>
+                    <ul>
+                        <li><b>Espaço reservado vazio.</b> Nenhum "[inserir captura aqui]" pode sobrar no PDF.</li>
+                        <li><b>Captura que não é sua.</b> Imagem da internet ou de outra equipe não mostra o seu <span data-ficha="vm">MIT-????</span>.</li>
+                        <li><b>Imagem gerada por IA no lugar de captura.</b> Telas "parecidas", com texto embaralhado, ensinam errado. Ilustração decorativa pode, captura falsa não.</li>
+                        <li><b>Números que se contradizem</b> entre capítulos, ou comando sem explicação do que faz.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="mi-div" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <!-- ============ ENTREGA ============ -->
+        <section id="entrega" class="secao d-secao" aria-labelledby="titulo-entrega">
+            <div class="secao-inner">
+                <header class="cabeca">
+                    <span class="cabeca-n" aria-hidden="true">04</span>
+                    <h2 id="titulo-entrega" data-palavras>Confira e <em>entregue</em></h2>
+                    <p class="cabeca-lede">Um arquivo só: o manual em PDF.</p>
+                </header>
+                <div class="entrega-grade">
+                    <div class="revela">
+                        <h3 class="mi-h3">Antes de exportar</h3>
+                        <ul class="confere" id="confere">
+                            <li><label><input type="checkbox" data-id="capa"> A capa tem o código <span data-ficha="vm">MIT-????</span>.</label></li>
+                            <li><label><input type="checkbox" data-id="caps"> Os 7 capítulos estão lá, na ordem.</label></li>
+                            <li><label><input type="checkbox" data-id="paginas"> São 6 páginas ou mais.</label></li>
+                            <li><label><input type="checkbox" data-id="resumo"> A captura do resumo da VM mostra o nome e o disco da ficha.</label></li>
+                            <li><label><input type="checkbox" data-id="hostname"> A captura do <code>hostname</code> mostra <span data-ficha="pc">PC-????</span>.</label></li>
+                            <li><label><input type="checkbox" data-id="vazio"> Nenhum espaço reservado ficou vazio.</label></li>
+                            <li><label><input type="checkbox" data-id="numeros"> Os números são os mesmos em todos os capítulos.</label></li>
+                            <li><label><input type="checkbox" data-id="creditos"> Os créditos dizem o que cada integrante fez.</label></li>
+                        </ul>
+                        <p class="confere-placar" id="confere-placar" aria-live="polite">0 de 8 conferidos</p>
+                    </div>
+                    <div class="revela">
+                        <h3 class="mi-h3">Exportar em PDF</h3>
+                        <dl class="exportar">
+                            <div><dt>Canva</dt><dd><b>Compartilhar › Baixar</b>, em <span class="tela-txt">Tipo de arquivo</span> escolha <b>PDF padrão</b> › <b>Baixar</b>.</dd></div>
+                            <div><dt>Word</dt><dd><b>Arquivo › Salvar como</b>, em <span class="tela-txt">Tipo</span> escolha <b>PDF</b> › <b>Salvar</b>.</dd></div>
+                            <div><dt>PowerPoint</dt><dd><b>Arquivo › Exportar › Criar PDF/XPS</b> › <b>Publicar</b>.</dd></div>
+                            <div><dt>Google Docs</dt><dd><b>Arquivo › Fazer download › Documento PDF (.pdf)</b>.</dd></div>
+                        </dl>
+                        <h3 class="mi-h3">Enviar</h3>
+                        <ol class="enviar">
+                            <li>Dê ao arquivo o nome <span class="alvo"><span data-ficha="vm">MIT-????</span>_manual.pdf</span>.</li>
+                            <li>No SIGAA, entre na turma virtual da disciplina › tarefa <b>Manual do Instalador Técnico</b>.</li>
+                            <li>Anexe o PDF e clique em <b>Enviar</b>. Se a atividade for em equipe, um integrante envia: os nomes de todos estão nos créditos.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="mi-div" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <!-- ============ SIGLAS ============ -->
+        <section id="siglas" class="secao d-secao" aria-labelledby="titulo-siglas">
+            <div class="secao-inner">
+                <header class="cabeca">
+                    <span class="cabeca-n" aria-hidden="true">AZ</span>
+                    <h2 id="titulo-siglas" data-palavras>Siglas e <em>termos</em></h2>
+                    <p class="cabeca-lede">Passe o mouse ou toque em qualquer palavra sublinhada da página para ver o significado. A lista completa está aqui.</p>
+                </header>
+                <dl class="glossario" id="glossario"></dl>
+            </div>
+        </section>
+
+        <section id="fontes" class="secao d-secao" aria-labelledby="titulo-fontes">
+            <div class="secao-inner">
+                <header class="cabeca">
+                    <span class="cabeca-n" aria-hidden="true">REF</span>
+                    <h2 id="titulo-fontes" data-palavras>Fontes</h2>
+                    <p class="cabeca-lede">Documentação usada para montar a atividade. Use também no manual.</p>
+                </header>
+                <ul class="fontes">
+                    <li><a href="https://www.microsoft.com/pt-br/windows/windows-11-specifications" target="_blank" rel="noopener noreferrer">Microsoft: especificações e requisitos do Windows 11<span class="sr-only"> (abre em nova aba)</span></a>.</li>
+                    <li><a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer">Microsoft: download do Windows 11<span class="sr-only"> (abre em nova aba)</span></a>.</li>
+                    <li><a href="https://www.virtualbox.org/wiki/Downloads" target="_blank" rel="noopener noreferrer">VirtualBox: downloads<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://www.virtualbox.org/manual/" target="_blank" rel="noopener noreferrer">manual do usuário<span class="sr-only"> (abre em nova aba)</span></a>.</li>
+                    <li>Microsoft Learn: comandos <code>sfc</code>, <code>chkdsk</code>, <code>systeminfo</code> e <code>hostname</code>.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-inner">
+            <div class="rodape-marca">
+                <svg class="marca-chip" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="8" y="8" width="16" height="16" rx="3" />
+                    <path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4" />
+                    <circle cx="16" cy="16" r="2.6" />
+                </svg>
+                <p>Manual do Instalador Técnico</p>
+            </div>
+            <dl class="rodape-dados">
+                <div><dt>Disciplina</dt><dd><a href="../disciplina/">Manutenção e Suporte</a></dd></div>
+                <div><dt>Próximo laboratório</dt><dd><a href="../laboratorio-benchmark/">Benchmark</a></dd></div>
+                <div><dt>Docente</dt><dd>Prof. Ábner Lucas</dd></div>
+                <div><dt>Portal</dt><dd><a href="../">voltar ao início</a></dd></div>
+            </dl>
+        </div>
+        <p class="rodape-assinatura" aria-hidden="true">MSC-PORTAL · MANUAL DO INSTALADOR · ISO › VM › PDF</p>
+    </footer>
+
+    <script src="../logica.js?v=2026.12.05a"></script>
+    <script src="../comum.js?v=2026.12.05a"></script>
+    <script src="manual.js?v=2026.12.05a"></script>
+</body>
+</html>

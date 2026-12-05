@@ -180,3 +180,29 @@ test('siglas: filtro por tipo', () => {
     const r = L.encontrarSiglas('clock da CPU e threads', ['sigla']).map(s => s.sigla);
     assert.deepEqual(r, ['CPU']);
 });
+
+test('manual: siglas próprias, com definição', () => {
+    for (const s of L.SIGLAS_MANUAL) assert.ok(s.curta && s.def.length > 20, s.sigla);
+    const r = L.encontrarSiglas('Na VM o SO usa a RAM e o arquivo .ISO; rede NAT, disco VDI.', null, L.SIGLAS_MANUAL).map(s => s.sigla);
+    assert.deepEqual(r, ['VM', 'SO', 'RAM', 'ISO', 'NAT', 'VDI']);
+    assert.equal(L.encontrarSiglas('ASSOCIADO e NATAL', null, L.SIGLAS_MANUAL).length, 0);
+    assert.deepEqual(L.encontrarSiglas('instale os Adicionais para Convidado', null, L.SIGLAS_MANUAL).map(s => s.sigla)[0], 'Adicionais para Convidado');
+});
+
+test('manual: ficha da equipe é estável e varia entre equipes', () => {
+    assert.equal(L.fichaVM(''), null);
+    assert.equal(L.fichaVM('Maria, João'), null);
+    const a = L.fichaVM('202301234, 202305678'), b = L.fichaVM('202305678 202301234 202301234');
+    assert.deepEqual(a, b);
+    assert.match(a.codigo, /^[A-Z2-9]{4}$/);
+    assert.equal(a.vm, 'MIT-' + a.codigo);
+    assert.ok(a.pc.length <= 15);
+    const codigos = new Set(), discos = new Set();
+    for (let i = 0; i < 300; i++) {
+        const f = L.fichaVM(String(202300000 + i * 37));
+        codigos.add(f.codigo); discos.add(f.discoGB);
+        assert.ok(f.discoGB >= 64 && f.discoGB <= 80 && f.discoGB % 2 === 0);
+    }
+    assert.ok(codigos.size > 290);
+    assert.equal(discos.size, 9);
+});
