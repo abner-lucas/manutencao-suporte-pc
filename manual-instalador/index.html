@@ -23,9 +23,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=2026.12.05a">
-    <link rel="stylesheet" href="../disciplina/disciplina.css?v=2026.12.05a">
-    <link rel="stylesheet" href="manual.css?v=2026.12.05a">
+    <link rel="stylesheet" href="../style.css?v=2026.12.05b">
+    <link rel="stylesheet" href="../disciplina/disciplina.css?v=2026.12.05b">
+    <link rel="stylesheet" href="manual.css?v=2026.12.05b">
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -185,72 +185,224 @@
                 </aside>
             </div>
 
+            <!-- MAPA: as telas que aparecem, na ordem -->
+            <div class="secao-inner">
+                <nav class="fluxo revela" aria-label="Telas que você vai encontrar, na ordem">
+                    <p class="fluxo-tit">As telas que você vai encontrar, na ordem <small>toque para ir ao passo</small></p>
+                    <ol>
+                        <li data-f="A"><a href="#t-ms">Site da Microsoft</a></li>
+                        <li data-f="A"><a href="#t-iso">Arquivo .iso</a></li>
+                        <li data-f="B"><a href="#t-vbox">VirtualBox › Novo</a></li>
+                        <li data-f="B"><a href="#t-nome">Nome e sistema</a></li>
+                        <li data-f="B"><a href="#t-desass">Instalação desassistida</a></li>
+                        <li data-f="B"><a href="#t-hw">Hardware</a></li>
+                        <li data-f="B"><a href="#t-disco">Disco virtual</a></li>
+                        <li data-f="B"><a href="#t-resumo">Resumo</a></li>
+                        <li data-f="B"><a href="#t-rede">Rede</a></li>
+                        <li data-f="C"><a href="#t-idioma">Idioma e teclado</a></li>
+                        <li data-f="C"><a href="#t-opcao">Opção de instalação</a></li>
+                        <li data-f="C"><a href="#t-chave">Chave e edição</a></li>
+                        <li data-f="C"><a href="#t-local">Local de instalação</a></li>
+                        <li data-f="C"><a href="#t-instalando">Instalando</a></li>
+                        <li data-f="C"><a href="#t-nomepc">Nome do dispositivo</a></li>
+                        <li data-f="D"><a href="#t-adicionais">Adicionais</a></li>
+                        <li data-f="D"><a href="#t-cmd">Comandos</a></li>
+                        <li data-f="D"><a href="#t-snap">Snapshot</a></li>
+                    </ol>
+                </nav>
+                <p class="nota-versao">As telas desta página são <b>reproduções</b> com os nomes exatos dos botões (VirtualBox 7.2 e instalador do Windows 11). Cores e posições podem variar um pouco no seu computador; o <span class="marca-n">1</span> laranja marca onde clicar.</p>
+            </div>
+
             <!-- FASE A: ISO -->
             <article id="fase-iso" class="fase secao-inner" aria-labelledby="t-fase-iso">
                 <header class="fase-cabeca"><p class="fase-n">A</p><div><h3 id="t-fase-iso">Baixar a ISO oficial</h3><p>A ISO é o "DVD de instalação" em forma de arquivo. Só a do site da Microsoft é garantidamente limpa.</p></div></header>
                 <ol class="passos">
-                    <li>
+                    <li id="t-ms">
                         <p class="p-faz">Acesse <a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer">o download do Windows 11 no site da Microsoft<span class="sr-only"> (abre em nova aba)</span></a> e role até a seção <span class="tela-txt">Baixar imagem de disco (ISO) do Windows 11 para dispositivos x64</span>.</p>
+                        <p class="p-faz">Na lista, escolha <span class="tela-txt">Windows 11 (multi-edition ISO for x64 devices)</span> e clique em <b>Baixar agora</b>. Depois, em idioma, escolha <span class="tela-txt">Português (Brasil)</span> e clique em <b>Confirmar</b>. Por fim, clique em <b>64-bit Download</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <figure class="tela tela-web">
+                            <div class="tl-janela">
+                                <p class="tl-barra tl-nav"><i></i><i></i><i></i><span>microsoft.com/pt-br/software-download/windows11</span></p>
+                                <div class="tl-corpo">
+                                    <p class="tl-h">Baixar imagem de disco (ISO) do Windows 11 para dispositivos x64</p>
+                                    <div class="tl-linha"><span class="tl-select">Windows 11 (multi-edition ISO for x64 devices)</span><span class="tl-btn tl-azul tl-alvo" data-n="1">Baixar agora</span></div>
+                                    <p class="tl-h tl-h2">Selecione o idioma do produto</p>
+                                    <div class="tl-linha"><span class="tl-select">Português (Brasil)</span><span class="tl-btn tl-azul tl-alvo" data-n="2">Confirmar</span></div>
+                                    <p class="tl-h tl-h2">Windows 11 Português (Brasil)</p>
+                                    <div class="tl-linha"><span class="tl-btn tl-azul tl-alvo" data-n="3">64-bit Download</span><small class="tl-dim">o link é válido por 24 horas</small></div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · as três partes aparecem uma depois da outra, na mesma página</figcaption>
+                        </figure>
                     </li>
-                    <li>
-                        <p class="p-faz">Na lista, escolha <span class="tela-txt">Windows 11 (multi-edition ISO for x64 devices)</span> e clique em <b>Baixar agora</b>.</p>
-                        <p class="p-ve">Aparece uma nova lista: o idioma do produto.</p>
-                    </li>
-                    <li>
-                        <p class="p-faz">Escolha <span class="tela-txt">Português (Brasil)</span>, clique em <b>Confirmar</b> e depois no botão <b>64-bit Download</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
-                        <p class="p-ve">O download começa: um arquivo <code>Win11_..._BrazilianPortuguese_x64.iso</code> com cerca de 6 a 7 GB. O link vale por 24 horas.</p>
+                    <li id="t-iso">
+                        <p class="p-faz">Espere o download terminar e confira o arquivo na pasta <b>Downloads</b>.</p>
+                        <div class="arquivo-iso">
+                            <span class="iso-ico" aria-hidden="true">ISO</span>
+                            <span><b>Win11_25H2_BrazilianPortuguese_x64.iso</b><small>Arquivo de imagem de disco · cerca de 6 a 7 GB</small></span>
+                        </div>
+                        <p class="p-ve">O nome muda conforme a versão do mês, mas sempre termina em <code>_x64.iso</code>. <b>Não</b> dê dois cliques nele: quem vai usar o arquivo é o VirtualBox.</p>
                     </li>
                 </ol>
                 <details class="socorro"><summary>Não funcionou?</summary>
-                    <p>Se o site mostrar a <b>Ferramenta de Criação de Mídia</b> em vez da lista, você provavelmente está no celular ou o site detectou outro sistema: tente pelo navegador de um computador com Windows. Download interrompido? Comece de novo: um arquivo .iso pela metade não instala.</p>
+                    <p>Se o site mostrar só a <b>Ferramenta de Criação de Mídia</b>, você provavelmente está no celular ou o site detectou outro sistema: tente pelo navegador de um computador com Windows. Download interrompido? Comece de novo: um arquivo .iso pela metade não instala.</p>
                 </details>
             </article>
 
             <!-- FASE B: VM -->
             <article id="fase-vm" class="fase secao-inner" aria-labelledby="t-fase-vm">
                 <header class="fase-cabeca"><p class="fase-n">B</p><div><h3 id="t-fase-vm">Criar a máquina virtual</h3><p>Aqui você decide quanto do computador real a VM pode usar. Os valores vêm da sua ficha.</p></div></header>
-                <p class="nota-versao">Nomes do VirtualBox 7. Algumas telas do assistente ficam em inglês mesmo com o programa em português: por isso os dois nomes aparecem.</p>
+                <p class="nota-versao">O assistente do VirtualBox 7.2 fica em <b>inglês</b> mesmo com o programa em português: por isso os nomes abaixo estão em inglês, com a tradução ao lado.</p>
                 <ol class="passos">
-                    <li>
-                        <p class="p-faz">Abra o VirtualBox e clique em <b>Máquina › Novo...</b> (ou no botão <b>Novo</b>).</p>
-                        <p class="p-ve">Abre o assistente de nova máquina virtual.</p>
+                    <li id="t-vbox">
+                        <p class="p-faz">Abra o VirtualBox e clique no botão <b>Novo</b> (ou no menu <b>Máquina › Novo...</b>).</p>
+                        <figure class="tela">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Oracle VirtualBox Gerenciador</span><i class="tl-x"></i></p>
+                                <div class="tl-corpo tl-vbox-main">
+                                    <div class="tl-ferr"><span class="tl-tool tl-alvo" data-n="1"><i class="ic-novo"></i>Novo</span><span class="tl-tool"><i class="ic-add"></i>Adicionar</span><span class="tl-tool tl-off"><i class="ic-conf"></i>Configurações</span><span class="tl-tool tl-off"><i class="ic-ini"></i>Iniciar</span></div>
+                                    <div class="tl-vazio">Bem-vindo ao VirtualBox!<small>A lista de máquinas está vazia. Clique em Novo para criar a primeira.</small></div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · se perguntar o modo de experiência, escolha <b>Basic</b></figcaption>
+                        </figure>
                     </li>
-                    <li>
-                        <p class="p-faz">Preencha a primeira tela:</p>
+                    <li id="t-nome">
+                        <p class="p-faz">Na primeira tela, <span class="tela-txt">Virtual Machine Name and Operating System</span>, preencha:</p>
                         <ul class="campos">
-                            <li><span class="tela-txt">Nome</span> (<span class="tela-txt">Name</span>): <span class="alvo" data-ficha="vm">MIT-????</span></li>
-                            <li><span class="tela-txt">Imagem ISO</span> (<span class="tela-txt">ISO Image</span>): abra a setinha, <b>Outro...</b> e escolha o arquivo .iso baixado.</li>
-                            <li><span class="tela-txt">Edição</span> (<span class="tela-txt">Edition</span>): <b>Windows 11 Pro</b>.</li>
-                            <li>Marque <span class="tela-txt">Skip Unattended Installation</span> (pular instalação desassistida).</li>
+                            <li><span class="tela-txt">Name</span> (nome): <span class="alvo" data-ficha="vm">MIT-????</span></li>
+                            <li><span class="tela-txt">ISO Image</span> (imagem ISO): abra a setinha, clique em <b>Outro...</b> e escolha o arquivo .iso.</li>
+                            <li><span class="tela-txt">OS Edition</span> (edição): <b>Windows 11 Pro</b>.</li>
                         </ul>
-                        <p class="p-ve">O VirtualBox preenche <span class="tela-txt">Tipo: Microsoft Windows</span> e <span class="tela-txt">Versão: Windows 11 (64-bit)</span> sozinho.</p>
-                        <p class="p-porque"><b>Por que pular a instalação desassistida?</b> Se ela ficar ligada, o VirtualBox instala o Windows sozinho e você não vê, nem captura, as telas do instalador.</p>
+                        <figure class="tela">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Create Virtual Machine</span><i class="tl-x"></i></p>
+                                <div class="tl-corpo tl-wiz">
+                                    <ol class="tl-etapas"><li class="on">Name and Operating System</li><li>Unattended Install</li><li>Hardware</li><li>Hard Disk</li><li>Summary</li></ol>
+                                    <div class="tl-form">
+                                        <p class="tl-h">Virtual Machine Name and Operating System</p>
+                                        <div class="tl-campo"><span>Name:</span><span class="tl-input tl-alvo" data-n="1" data-ficha="vm">MIT-????</span></div>
+                                        <div class="tl-campo"><span>VM Folder:</span><span class="tl-select">C:\Users\aluno\VirtualBox VMs</span></div>
+                                        <div class="tl-campo"><span>ISO Image:</span><span class="tl-select tl-alvo" data-n="2">Win11_25H2_BrazilianPortuguese_x64.iso</span></div>
+                                        <div class="tl-campo"><span>OS Edition:</span><span class="tl-select tl-alvo" data-n="3">Windows 11 Pro</span></div>
+                                        <div class="tl-campo"><span>Type:</span><span class="tl-select tl-off">Microsoft Windows</span></div>
+                                        <div class="tl-campo"><span>Version:</span><span class="tl-select tl-off">Windows 11 (64-bit)</span></div>
+                                        <div class="tl-rodape"><span class="tl-btn">Expert Mode</span><span class="tl-btn">Voltar</span><span class="tl-btn tl-pri">Próximo</span><span class="tl-btn">Cancelar</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · Type e Version são preenchidos sozinhos depois que você escolhe a ISO</figcaption>
+                        </figure>
                     </li>
-                    <li>
-                        <p class="p-faz">Clique em <b>Próximo</b>. Na tela de hardware:</p>
-                        <ul class="campos">
-                            <li><span class="tela-txt">Base Memory</span> (memória base): <span class="alvo">4096 MB</span>. A barra deve ficar na faixa <b>verde</b>.</li>
-                            <li><span class="tela-txt">Processors</span> (processadores): <span class="alvo">2</span>.</li>
-                            <li><span class="tela-txt">Enable EFI</span>: deixe <b>marcado</b>. O Windows 11 exige UEFI.</li>
-                        </ul>
+                    <li id="t-desass">
+                        <p class="p-faz">Clique em <b>Próximo</b>. Na tela <span class="tela-txt">Unattended Installation of Guest OS</span>, <b>desmarque</b> <span class="tela-txt">Proceed with Unattended Installation</span> (prosseguir com instalação desassistida).</p>
+                        <figure class="tela">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Create Virtual Machine</span><i class="tl-x"></i></p>
+                                <div class="tl-corpo tl-wiz">
+                                    <ol class="tl-etapas"><li>Name and Operating System</li><li class="on">Unattended Install</li><li>Hardware</li><li>Hard Disk</li><li>Summary</li></ol>
+                                    <div class="tl-form">
+                                        <p class="tl-h">Unattended Installation of Guest OS</p>
+                                        <p class="tl-check tl-alvo" data-n="1"><i></i>Proceed with Unattended Installation</p>
+                                        <div class="tl-campo tl-off"><span>User Name:</span><span class="tl-input">vboxuser</span></div>
+                                        <div class="tl-campo tl-off"><span>Password:</span><span class="tl-input">••••••••</span></div>
+                                        <div class="tl-campo tl-off"><span>Product Key:</span><span class="tl-input"></span></div>
+                                        <div class="tl-rodape"><span class="tl-btn">Voltar</span><span class="tl-btn tl-pri">Próximo</span><span class="tl-btn">Cancelar</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · caixa desmarcada: os campos de baixo ficam apagados</figcaption>
+                        </figure>
+                        <p class="p-porque"><b>Por que desmarcar?</b> Marcada, o VirtualBox instala o Windows sozinho e você não vê, nem captura, as telas do instalador.</p>
                     </li>
-                    <li>
-                        <p class="p-faz">Clique em <b>Próximo</b>. Na tela do disco, deixe <span class="tela-txt">Create a Virtual Hard Disk Now</span> (criar um disco rígido virtual agora) e ajuste o tamanho para <span class="alvo"><span data-ficha="disco">??</span>,00 GB</span>. Deixe <b>desmarcado</b> <span class="tela-txt">Pré-alocar Tamanho Total</span> (<span class="tela-txt">Pre-allocate Full Size</span>).</p>
+                    <li id="t-hw">
+                        <p class="p-faz">Clique em <b>Próximo</b>. Em <span class="tela-txt">Specify virtual hardware</span>: <span class="tela-txt">Base Memory</span> (memória) em <span class="alvo">4096 MB</span>, <span class="tela-txt">Processors</span> (processadores) em <span class="alvo">2</span> e <span class="tela-txt">Use EFI</span> <b>marcado</b>.</p>
+                        <figure class="tela">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Create Virtual Machine</span><i class="tl-x"></i></p>
+                                <div class="tl-corpo tl-wiz">
+                                    <ol class="tl-etapas"><li>Name and Operating System</li><li>Unattended Install</li><li class="on">Hardware</li><li>Hard Disk</li><li>Summary</li></ol>
+                                    <div class="tl-form">
+                                        <p class="tl-h">Specify virtual hardware</p>
+                                        <div class="tl-campo tl-larga"><span>Base Memory:</span><span class="tl-slider" style="--v: 25%"><i></i></span><span class="tl-input tl-curta tl-alvo" data-n="1">4096 MB</span></div>
+                                        <div class="tl-campo tl-larga"><span>Processors:</span><span class="tl-slider" style="--v: 18%; --verde: 50%"><i></i></span><span class="tl-input tl-curta tl-alvo" data-n="2">2</span></div>
+                                        <p class="tl-check tl-on tl-alvo" data-n="3"><i></i>Use EFI</p>
+                                        <div class="tl-rodape"><span class="tl-btn">Voltar</span><span class="tl-btn tl-pri">Próximo</span><span class="tl-btn">Cancelar</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · o marcador precisa ficar na faixa verde da barra</figcaption>
+                        </figure>
+                    </li>
+                    <li id="t-disco">
+                        <p class="p-faz">Clique em <b>Próximo</b>. Em <span class="tela-txt">Specify virtual hard disk</span>, deixe <span class="tela-txt">Create a New Virtual Hard Disk</span> (criar um disco novo), digite o tamanho <span class="alvo"><span data-ficha="disco">??</span>,00 GB</span> na caixa e deixe <b>desmarcado</b> <span class="tela-txt">Pre-allocate Full Size</span> (pré-alocar tamanho total).</p>
+                        <figure class="tela">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Create Virtual Machine</span><i class="tl-x"></i></p>
+                                <div class="tl-corpo tl-wiz">
+                                    <ol class="tl-etapas"><li>Name and Operating System</li><li>Unattended Install</li><li>Hardware</li><li class="on">Hard Disk</li><li>Summary</li></ol>
+                                    <div class="tl-form">
+                                        <p class="tl-h">Specify virtual hard disk</p>
+                                        <p class="tl-radio tl-on"><i></i>Create a New Virtual Hard Disk</p>
+                                        <div class="tl-campo tl-larga"><span>Hard Disk Size:</span><span class="tl-slider" style="--v: 30%; --verde: 100%"><i></i></span><span class="tl-input tl-curta tl-alvo" data-n="1"><span data-ficha="disco">??</span>,00 GB</span></div>
+                                        <p class="tl-check tl-alvo" data-n="2"><i></i>Pre-allocate Full Size</p>
+                                        <p class="tl-radio"><i></i>Use an Existing Virtual Hard Disk File</p>
+                                        <div class="tl-rodape"><span class="tl-btn">Voltar</span><span class="tl-btn tl-pri">Próximo</span><span class="tl-btn">Cancelar</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · desmarcado = disco dinamicamente alocado</figcaption>
+                        </figure>
                         <p class="p-porque">Desmarcado, o disco é <b>dinamicamente alocado</b>: o arquivo .vdi começa pequeno e só cresce conforme a VM usa espaço. Depois de instalado, o Windows ocupa uns 20 a 25 GB reais.</p>
                     </li>
-                    <li>
-                        <p class="p-faz">Clique em <b>Próximo</b>. Confira a tela de resumo e clique em <b>Finalizar</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
-                        <p class="p-ve">O resumo mostra o nome <span data-ficha="vm">MIT-????</span>, 4096 MB, 2 processadores e o disco de <span data-ficha="disco">??</span> GB. Essa é a captura que prova a sua VM no capítulo 4.</p>
+                    <li id="t-resumo">
+                        <p class="p-faz">Clique em <b>Próximo</b>, confira o <span class="tela-txt">Summary</span> (resumo) e clique em <b>Finalizar</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <figure class="tela">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Create Virtual Machine</span><i class="tl-x"></i></p>
+                                <div class="tl-corpo tl-wiz">
+                                    <ol class="tl-etapas"><li>Name and Operating System</li><li>Unattended Install</li><li>Hardware</li><li>Hard Disk</li><li class="on">Summary</li></ol>
+                                    <div class="tl-form">
+                                        <p class="tl-h">Summary</p>
+                                        <dl class="tl-resumo">
+                                            <div><dt>Machine Name</dt><dd class="tl-marca" data-ficha="vm">MIT-????</dd></div>
+                                            <div><dt>Guest OS Type</dt><dd>Windows 11 (64-bit)</dd></div>
+                                            <div><dt>Base Memory</dt><dd>4096</dd></div>
+                                            <div><dt>Processors</dt><dd>2</dd></div>
+                                            <div><dt>Use EFI</dt><dd>true</dd></div>
+                                            <div><dt>Disk Size</dt><dd class="tl-marca"><span data-ficha="disco">??</span>,00 GB</dd></div>
+                                            <div><dt>Pre-allocate Full Size</dt><dd>false</dd></div>
+                                        </dl>
+                                        <div class="tl-rodape"><span class="tl-btn">Voltar</span><span class="tl-btn tl-pri tl-alvo" data-n="1">Finalizar</span><span class="tl-btn">Cancelar</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · capture antes de clicar em Finalizar: é a prova da sua VM no capítulo 4</figcaption>
+                        </figure>
                     </li>
-                    <li>
-                        <p class="p-faz">Selecione a VM na lista e clique em <b>Configurações › Rede</b>. Em <span class="tela-txt">Adaptador 1</span>, confira <span class="tela-txt">Conectado a: NAT</span>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
-                        <p class="p-ve">NAT já vem marcado: a VM usa a internet do computador real. Não mude nada, só capture e feche com <b>OK</b>.</p>
+                    <li id="t-rede">
+                        <p class="p-faz">Com a VM selecionada na lista, clique em <b>Configurações</b> › <b>Rede</b>. Em <span class="tela-txt">Adaptador 1</span>, confira <span class="tela-txt">Conectado a: NAT</span> e feche com <b>OK</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <figure class="tela">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span><span data-ficha="vm">MIT-????</span> - Configurações</span><i class="tl-x"></i></p>
+                                <div class="tl-corpo tl-conf">
+                                    <ul class="tl-menu"><li>Geral</li><li>Sistema</li><li>Tela</li><li>Armazenamento</li><li>Áudio</li><li class="on">Rede</li><li>USB</li></ul>
+                                    <div class="tl-form">
+                                        <p class="tl-abas"><span class="on">Adaptador 1</span><span>Adaptador 2</span><span>Adaptador 3</span></p>
+                                        <p class="tl-check tl-on"><i></i>Habilitar Placa de Rede</p>
+                                        <div class="tl-campo"><span>Conectado a:</span><span class="tl-select tl-alvo" data-n="1">NAT</span></div>
+                                        <div class="tl-rodape"><span class="tl-btn tl-pri">OK</span><span class="tl-btn">Cancelar</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · NAT já vem marcado: não mude nada</figcaption>
+                        </figure>
                     </li>
                 </ol>
                 <details class="socorro"><summary>Não funcionou?</summary>
                     <p><b>A barra de memória fica vermelha em 4096 MB:</b> o computador real tem pouca RAM. Use outro computador; com menos memória o Windows 11 não instala.</p>
                     <p><b>Erro com "VT-x" ou "AMD-V" ao iniciar:</b> a virtualização está desligada na BIOS/UEFI (veja "O que você precisa ter antes de começar").</p>
-                    <p><b>O tamanho do disco não aceita o valor exato:</b> digite o número na caixa ao lado da barra em vez de arrastar.</p>
+                    <p><b>Apareceu uma tela única com tudo junto:</b> o assistente está em <b>Expert Mode</b>. Os campos são os mesmos; ou clique em <b>Basic Mode</b> para voltar às telas separadas.</p>
                 </details>
             </article>
 
@@ -260,36 +412,96 @@
                 <ol class="passos">
                     <li>
                         <p class="p-faz">Selecione a VM e clique em <b>Iniciar</b> (seta verde). Se aparecer <span class="tela-txt">Press any key to boot from CD or DVD...</span>, clique dentro da janela e aperte qualquer tecla <b>rápido</b>.</p>
-                        <p class="p-ve">Depois de alguns segundos surge o instalador do Windows.</p>
+                        <figure class="tela tela-boot"><div class="tl-janela"><div class="tl-corpo"><pre>Press any key to boot from CD or DVD..._</pre></div></div><figcaption>reprodução · some em 5 segundos; se sumir, desligue a VM e tente de novo</figcaption></figure>
                     </li>
-                    <li>
+                    <li id="t-idioma">
                         <p class="p-faz">Idioma: confira <span class="tela-txt">Português (Brasil)</span> e clique em <b>Avançar</b>. Teclado: escolha <span class="tela-txt">Português (Brasil ABNT2)</span> e <b>Avançar</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <figure class="tela tela-win">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Instalação do Windows 11</span></p>
+                                <div class="tl-corpo">
+                                    <p class="tl-wh">Selecione as configurações do teclado</p>
+                                    <div class="tl-campo"><span>Teclado ou método de entrada</span><span class="tl-select tl-alvo" data-n="1">Português (Brasil ABNT2)</span></div>
+                                    <div class="tl-rodape"><span class="tl-btn tl-winbtn tl-alvo" data-n="2">Avançar</span></div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · antes desta vem a tela de idioma e formato de hora, com o mesmo botão Avançar</figcaption>
+                        </figure>
                         <p class="p-porque">É o ABNT2 que tem a tecla Ç. Com outro layout, acentos e símbolos mudam de lugar.</p>
                     </li>
-                    <li>
+                    <li id="t-opcao">
                         <p class="p-faz">Em <span class="tela-txt">Selecionar opção de instalação</span>, marque <b>Instalar o Windows 11</b>, marque a caixa de concordância e clique em <b>Avançar</b>.</p>
+                        <figure class="tela tela-win">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Instalação do Windows 11</span></p>
+                                <div class="tl-corpo">
+                                    <p class="tl-wh">Selecionar opção de instalação</p>
+                                    <p class="tl-radio tl-on tl-alvo" data-n="1"><i></i>Instalar o Windows 11</p>
+                                    <p class="tl-check tl-on tl-alvo" data-n="2"><i></i>Concordo que tudo será excluído, incluindo arquivos, aplicativos e configurações</p>
+                                    <div class="tl-rodape"><span class="tl-btn tl-winbtn tl-alvo" data-n="3">Avançar</span></div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução</figcaption>
+                        </figure>
                         <p class="p-porque">Pode concordar sem medo: "tudo será excluído" vale para o disco <b>virtual</b>, que está vazio. Nada do computador real é apagado.</p>
                     </li>
-                    <li>
+                    <li id="t-chave">
                         <p class="p-faz">Em <span class="tela-txt">Chave do produto</span>, clique em <b>Não tenho uma chave de produto</b>. Em <span class="tela-txt">Selecionar imagem</span>, escolha <b>Windows 11 Pro</b> e <b>Avançar</b>. Nos termos de licença, <b>Aceitar</b>.</p>
-                        <p class="p-ve">O Windows funciona sem ativar; só algumas personalizações ficam bloqueadas.</p>
+                        <figure class="tela tela-win">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Instalação do Windows 11</span></p>
+                                <div class="tl-corpo">
+                                    <p class="tl-wh">Chave do produto</p>
+                                    <div class="tl-campo"><span>Chave do produto</span><span class="tl-input">XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</span></div>
+                                    <div class="tl-rodape tl-entre"><span class="tl-link tl-alvo" data-n="1">Não tenho uma chave de produto</span><span class="tl-btn tl-winbtn tl-off">Avançar</span></div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · o Windows funciona sem ativar; só algumas personalizações ficam bloqueadas</figcaption>
+                        </figure>
                     </li>
-                    <li>
+                    <li id="t-local">
                         <p class="p-faz">Em <span class="tela-txt">Selecione o local para instalar o Windows 11</span>, clique em <span class="tela-txt">Espaço Não Alocado da Unidade 0</span> e em <b>Avançar</b>. Depois, <b>Instalar</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
-                        <p class="p-ve">A unidade 0 tem o tamanho da sua ficha (<span data-ficha="disco">??</span> GB). O instalador cria sozinho as partições que precisa.</p>
+                        <figure class="tela tela-win">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Instalação do Windows 11</span></p>
+                                <div class="tl-corpo">
+                                    <p class="tl-wh">Selecione o local para instalar o Windows 11</p>
+                                    <table class="tl-tab">
+                                        <thead><tr><th>Nome</th><th>Tamanho total</th><th>Espaço livre</th></tr></thead>
+                                        <tbody><tr class="tl-alvo-linha"><td><span class="tl-alvo" data-n="1">Espaço Não Alocado da Unidade 0</span></td><td><span data-ficha="disco">??</span>.0 GB</td><td><span data-ficha="disco">??</span>.0 GB</td></tr></tbody>
+                                    </table>
+                                    <div class="tl-rodape tl-entre"><span class="tl-link">Carregar driver</span><span class="tl-btn tl-winbtn tl-alvo" data-n="2">Avançar</span></div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · o tamanho é o da sua ficha; o instalador cria sozinho as partições</figcaption>
+                        </figure>
                     </li>
-                    <li>
+                    <li id="t-instalando">
                         <p class="p-faz">Espere. A VM reinicia algumas vezes sozinha: não aperte nenhuma tecla quando ela voltar.</p>
-                        <p class="p-ve">Leva de 15 a 40 minutos, mais rápido se o computador real tiver SSD. Você pode usar o computador real enquanto isso.</p>
+                        <figure class="tela tela-win">
+                            <div class="tl-janela"><div class="tl-corpo tl-centro"><p class="tl-wh">Instalando o Windows 11</p><span class="tl-barra-prog"><i></i></span><small class="tl-dim">Seu PC será reiniciado várias vezes.</small></div></div>
+                            <figcaption>reprodução · leva de 15 a 40 minutos; pode usar o computador real enquanto isso</figcaption>
+                        </figure>
                     </li>
-                    <li>
-                        <p class="p-faz">Configuração inicial: país <b>Brasil</b>, teclado <b>Português (Brasil ABNT2)</b>, segundo layout <b>Ignorar</b>. Quando pedir o nome do dispositivo, digite <span class="alvo" data-ficha="pc">PC-????</span>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                    <li id="t-nomepc">
+                        <p class="p-faz">Configuração inicial: país <b>Brasil</b>, teclado <b>Português (Brasil ABNT2)</b>, segundo layout <b>Ignorar</b>. Quando pedir o nome do dispositivo, digite <span class="alvo" data-ficha="pc">PC-????</span> e <b>Avançar</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <figure class="tela tela-oobe">
+                            <div class="tl-janela">
+                                <div class="tl-corpo">
+                                    <p class="tl-wh">Vamos dar um nome ao seu dispositivo</p>
+                                    <span class="tl-input tl-alvo" data-n="1" data-ficha="pc">PC-????</span>
+                                    <small class="tl-dim">Até 15 caracteres: letras, números e hífen.</small>
+                                    <div class="tl-rodape"><span class="tl-link">Ignorar por enquanto</span><span class="tl-btn tl-winbtn tl-alvo" data-n="2">Avançar</span></div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · o PC reinicia depois desta tela</figcaption>
+                        </figure>
                         <p class="p-ve">Para a conta, use uma conta Microsoft ou, no Windows 11 Pro, <b>Configurar para trabalho ou escola › Opções de entrada › Ingressar no domínio</b>, que cria um usuário local só com nome e senha.</p>
                     </li>
                 </ol>
                 <details class="socorro"><summary>Não funcionou?</summary>
                     <p><b>Apareceu "Este PC não pode executar o Windows 11":</b> a VM foi criada sem EFI ou com menos de 4096 MB ou 64 GB. Desligue a VM, confira em <b>Configurações › Sistema</b> e tente de novo.</p>
-                    <p><b>O instalador pediu "Instalar agora" e "Personalizada: instalar apenas o Windows (avançado)":</b> é o instalador antigo, de outra versão da ISO. Os passos são os mesmos: escolha <b>Personalizada</b> e o espaço não alocado.</p>
+                    <p><b>O instalador mostrou "Instalar agora" e "Personalizada: instalar apenas o Windows (avançado)":</b> é o instalador antigo, de outra versão da ISO. Os passos são os mesmos: escolha <b>Personalizada</b> e o espaço não alocado.</p>
                     <p><b>Não pediu o nome do dispositivo:</b> depois de instalar, abra <b>Configurações › Sistema › Sobre › Renomear este PC</b>, digite <span data-ficha="pc">PC-????</span> e reinicie.</p>
                     <p><b>A VM voltou para a tela do instalador depois de reiniciar:</b> você apertou uma tecla no "Press any key". Desligue a VM e ligue de novo sem apertar nada.</p>
                 </details>
@@ -299,11 +511,21 @@
             <article id="fase-pos" class="fase secao-inner" aria-labelledby="t-fase-pos">
                 <header class="fase-cabeca"><p class="fase-n">D</p><div><h3 id="t-fase-pos">Depois de instalar</h3><p>Deixe a VM confortável de usar e prove, com comandos, que a instalação está íntegra.</p></div></header>
                 <ol class="passos">
-                    <li>
+                    <li id="t-adicionais">
                         <p class="p-faz">Na janela da VM, menu <b>Dispositivos › Inserir imagem de CD dos Adicionais para Convidado...</b> Dentro do Windows, abra o <b>Explorador de Arquivos › Este Computador</b>, abra a unidade de CD <span class="tela-txt">VirtualBox Guest Additions</span> e dê dois cliques em <code>VBoxWindowsAdditions.exe</code>. Clique em <b>Avançar</b> até o fim e reinicie.</p>
+                        <figure class="tela">
+                            <div class="tl-janela">
+                                <p class="tl-barra"><span>Unidade de CD (D:) VirtualBox Guest Additions</span><i class="tl-x"></i></p>
+                                <div class="tl-corpo tl-conf">
+                                    <ul class="tl-menu"><li>Início</li><li>Área de Trabalho</li><li>Downloads</li><li>Este Computador</li><li class="on">Unidade de CD (D:)</li></ul>
+                                    <ul class="tl-arquivos"><li>cert</li><li>NT3x</li><li>VBoxLinuxAdditions.run</li><li class="tl-alvo" data-n="1">VBoxWindowsAdditions.exe</li><li>VBoxWindowsAdditions-amd64.exe</li><li>VBoxWindowsAdditions-x86.exe</li></ul>
+                                </div>
+                            </div>
+                            <figcaption>reprodução · dois cliques no marcado; se o Windows perguntar, clique em Sim</figcaption>
+                        </figure>
                         <p class="p-ve">Depois de reiniciar, a tela se ajusta ao tamanho da janela e o mouse passa livre entre a VM e o computador real.</p>
                     </li>
-                    <li>
+                    <li id="t-cmd">
                         <p class="p-faz">Clique em <b>Iniciar</b>, digite <code>cmd</code> e aperte <kbd>Enter</kbd>. No Prompt de Comando, rode, um de cada vez:</p>
                         <div class="terms">
                             <div class="term" data-ordem="1º"><p class="term-barra"><span>Prompt de Comando</span><button type="button" class="copiar">copiar</button></p><pre><code>hostname</code></pre></div>
@@ -334,8 +556,19 @@ Memória física total:          4.095 MB</pre>
                             <figcaption>resultado esperado do sfc numa instalação nova · leva de 5 a 15 minutos</figcaption>
                         </figure>
                     </li>
-                    <li>
+                    <li id="t-snap">
                         <p class="p-faz">Na janela da VM, menu <b>Máquina › Criar Snapshot...</b>, nome <code>instalado limpo</code>, <b>OK</b>. <span class="cam-ico" title="capture esta tela" aria-label="capture esta tela" role="img"></span></p>
+                        <figure class="tela">
+                            <div class="tl-janela tl-dialogo">
+                                <p class="tl-barra"><span>Criar Snapshot de Máquina Virtual</span><i class="tl-x"></i></p>
+                                <div class="tl-corpo">
+                                    <div class="tl-campo"><span>Nome do Snapshot</span><span class="tl-input tl-alvo" data-n="1">instalado limpo</span></div>
+                                    <div class="tl-campo"><span>Descrição do Snapshot</span><span class="tl-input tl-alta"></span></div>
+                                    <div class="tl-rodape"><span class="tl-btn tl-pri tl-alvo" data-n="2">OK</span><span class="tl-btn">Cancelar</span></div>
+                                </div>
+                            </div>
+                            <figcaption>reprodução</figcaption>
+                        </figure>
                         <p class="p-ve">O snapshot guarda a VM como está. Se algo quebrar depois, você volta a esse ponto em segundos.</p>
                     </li>
                     <li>
@@ -445,14 +678,14 @@ Memória física total:          4.095 MB</pre>
                     <div class="revela">
                         <h3 class="mi-h3">Antes de exportar</h3>
                         <ul class="confere" id="confere">
-                            <li><label><input type="checkbox" data-id="capa"> A capa tem o código <span data-ficha="vm">MIT-????</span>.</label></li>
-                            <li><label><input type="checkbox" data-id="caps"> Os 7 capítulos estão lá, na ordem.</label></li>
-                            <li><label><input type="checkbox" data-id="paginas"> São 6 páginas ou mais.</label></li>
-                            <li><label><input type="checkbox" data-id="resumo"> A captura do resumo da VM mostra o nome e o disco da ficha.</label></li>
-                            <li><label><input type="checkbox" data-id="hostname"> A captura do <code>hostname</code> mostra <span data-ficha="pc">PC-????</span>.</label></li>
-                            <li><label><input type="checkbox" data-id="vazio"> Nenhum espaço reservado ficou vazio.</label></li>
-                            <li><label><input type="checkbox" data-id="numeros"> Os números são os mesmos em todos os capítulos.</label></li>
-                            <li><label><input type="checkbox" data-id="creditos"> Os créditos dizem o que cada integrante fez.</label></li>
+                            <li><label><input type="checkbox" data-id="capa"> <span>A capa tem o código <span data-ficha="vm">MIT-????</span>.</span></label></li>
+                            <li><label><input type="checkbox" data-id="caps"> <span>Os 7 capítulos estão lá, na ordem.</span></label></li>
+                            <li><label><input type="checkbox" data-id="paginas"> <span>São 6 páginas ou mais.</span></label></li>
+                            <li><label><input type="checkbox" data-id="resumo"> <span>A captura do resumo da VM mostra o nome e o disco da ficha.</span></label></li>
+                            <li><label><input type="checkbox" data-id="hostname"> <span>A captura do <code>hostname</code> mostra <span data-ficha="pc">PC-????</span>.</span></label></li>
+                            <li><label><input type="checkbox" data-id="vazio"> <span>Nenhum espaço reservado ficou vazio.</span></label></li>
+                            <li><label><input type="checkbox" data-id="numeros"> <span>Os números são os mesmos em todos os capítulos.</span></label></li>
+                            <li><label><input type="checkbox" data-id="creditos"> <span>Os créditos dizem o que cada integrante fez.</span></label></li>
                         </ul>
                         <p class="confere-placar" id="confere-placar" aria-live="polite">0 de 8 conferidos</p>
                     </div>
@@ -526,8 +759,8 @@ Memória física total:          4.095 MB</pre>
         <p class="rodape-assinatura" aria-hidden="true">MSC-PORTAL · MANUAL DO INSTALADOR · ISO › VM › PDF</p>
     </footer>
 
-    <script src="../logica.js?v=2026.12.05a"></script>
-    <script src="../comum.js?v=2026.12.05a"></script>
-    <script src="manual.js?v=2026.12.05a"></script>
+    <script src="../logica.js?v=2026.12.05b"></script>
+    <script src="../comum.js?v=2026.12.05b"></script>
+    <script src="manual.js?v=2026.12.05b"></script>
 </body>
 </html>

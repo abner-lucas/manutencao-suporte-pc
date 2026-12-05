@@ -65,7 +65,7 @@
     // shortcut: cópia do balão de siglas do lab.js; se surgir uma terceira página, mover para comum.js
     var dica = el('div', { classe: 'dica', role: 'tooltip', id: 'dica-sigla' });
     document.body.appendChild(dica);
-    var PULAR = 'pre, script, style, abbr, button, summary .cap-n, .glossario, .cabeca-n, .fase-n, kbd, code, .alvo, .tela-txt, [data-ficha], .camadas, .ficha-cartao, .term, .saida, h1, h2, label';
+    var PULAR = 'pre, script, style, abbr, button, summary .cap-n, .glossario, .cabeca-n, .fase-n, kbd, code, .alvo, .tela-txt, [data-ficha], .camadas, .ficha-cartao, .term, .saida, .tela, .arquivo-iso, h1, h2, label';
     $$('main > section').forEach(function (sec) {
         var walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
             acceptNode: function (n) {
