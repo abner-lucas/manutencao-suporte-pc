@@ -172,7 +172,11 @@
         var a = el('a', { href: URL.createObjectURL(new Blob([conteudo], { type: tipo })), download: nome });
         document.body.appendChild(a); a.click(); a.remove();
     }
-    function csvCampo(s) { s = String(s == null ? '' : s); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+    function csvCampo(s) {
+        s = String(s == null ? '' : s);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;   // texto do aluno não vira fórmula no Excel
+        return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
     $('#av-csv').addEventListener('click', function () {
         var ids = turma.length ? turma[0].criterios.map(function (c) { return c.id; }) : [];
         var linhas = [['Aluno', 'Turma', 'Arquivo', 'Nota automática', 'Nota final', 'Revisado', 'Observação'].concat(ids).join(';')];
