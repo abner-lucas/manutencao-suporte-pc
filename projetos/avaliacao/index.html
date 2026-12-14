@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>Avaliação dos projetos · Manutenção e Suporte de Computadores</title>
+    <meta name="theme-color" content="#eceee6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#08100c" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d3326'/%3E%3Cpath d='M9 16l5 5 9-10' fill='none' stroke='%23c6ff5a' stroke-width='3'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try {
+                var salvo = localStorage.getItem('msc:tema');
+                var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+                d.dataset.tema = escuro ? 'escuro' : 'claro';
+            } catch (e) { d.dataset.tema = 'claro'; }
+            d.dataset.visitado = '';
+            d.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=2026.12.14a">
+    <link rel="stylesheet" href="../../disciplina/disciplina.css?v=2026.12.14a">
+    <link rel="stylesheet" href="avaliacao.css?v=2026.12.14a">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../../" class="marca" aria-label="Portal de Manutenção e Suporte">
+                <svg class="marca-chip" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="8" y="8" width="16" height="16" rx="3" />
+                    <path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4" />
+                    <circle cx="16" cy="16" r="2.6" />
+                </svg>
+                <span class="marca-texto">Manutenção <em>&amp; Suporte</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções da avaliação">
+                <a href="#projetos">Projetos</a>
+                <a href="#auditoria">Auditoria</a>
+                <a href="#turma">Turma</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8" /><path d="M7 6.3a7.5 7.5 0 1 0 10 0" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ============ PROJETOS ============ -->
+        <section id="projetos" class="secao d-secao av-topo" aria-labelledby="titulo-projetos">
+            <div class="secao-inner">
+                <header class="cabeca">
+                    <span class="cabeca-n" aria-hidden="true">01</span>
+                    <h2 id="titulo-projetos">Avaliação dos <em>projetos</em></h2>
+                    <p class="cabeca-lede">Cada projeto avaliativo tem a sua auditoria: a página lê os arquivos entregues, aplica os critérios e sugere a nota. Você confere e ajusta antes de lançar.</p>
+                </header>
+
+                <ol class="av-projetos">
+                    <li class="av-proj" data-estado="futuro">
+                        <span class="av-proj-n">A05</span>
+                        <div><h3>Diagnóstico e reparo de sistema computacional</h3><p>Respostas do formulário · links dos componentes</p></div>
+                        <span class="av-estado">auditoria não liberada</span>
+                    </li>
+                    <li class="av-proj" data-estado="futuro">
+                        <span class="av-proj-n">A06</span>
+                        <div><h3>Escape Room: Desafio Master Tech</h3><p>Respostas do formulário · fluxograma</p></div>
+                        <span class="av-estado">auditoria não liberada</span>
+                    </li>
+                    <li class="av-proj" data-estado="futuro">
+                        <span class="av-proj-n">A14</span>
+                        <div><h3>Manual do Instalador Técnico</h3><p>PDF do manual · código da ficha nas capturas</p></div>
+                        <span class="av-estado">auditoria não liberada</span>
+                    </li>
+                    <li class="av-proj" data-estado="atual">
+                        <span class="av-proj-n">A16</span>
+                        <div><h3><a href="#auditoria">Laboratório de Benchmark</a></h3><p>registro_benchmark.xlsx · ficha, medições, log da CPU e hipótese</p></div>
+                        <span class="av-estado">disponível</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ AUDITORIA ============ -->
+        <section id="auditoria" class="secao d-secao" aria-labelledby="titulo-auditoria">
+            <div class="secao-inner">
+                <header class="cabeca">
+                    <span class="cabeca-n" aria-hidden="true">02</span>
+                    <h2 id="titulo-auditoria">Laboratório de <em>Benchmark</em></h2>
+                    <p class="cabeca-lede">Solte aqui as planilhas baixadas do SIGAA. A leitura acontece só neste navegador: nenhum arquivo sai do seu computador.</p>
+                </header>
+
+                <label class="av-solta" id="av-solta" for="av-arquivos">
+                    <input type="file" id="av-arquivos" accept=".xlsx" multiple>
+                    <span class="av-solta-ico" aria-hidden="true">xlsx</span>
+                    <b>Arraste as planilhas para cá</b>
+                    <span>ou clique para escolher · pode soltar a turma inteira de uma vez</span>
+                </label>
+                <p class="av-status" id="av-status" aria-live="polite"></p>
+
+                <details class="av-rubrica">
+                    <summary>Critérios e pesos (10 pontos)</summary>
+                    <div class="av-rubrica-grade" id="av-rubrica"></div>
+                    <p class="av-nota">A nota automática é uma sugestão. Toda célula com alerta merece olhar humano; justificativas e possíveis cópias sempre pedem confirmação.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ============ TURMA ============ -->
+        <section id="turma" class="secao d-secao" aria-labelledby="titulo-turma">
+            <div class="secao-inner">
+                <header class="cabeca">
+                    <span class="cabeca-n" aria-hidden="true">03</span>
+                    <h2 id="titulo-turma">Notas da <em>turma</em></h2>
+                    <p class="cabeca-lede">Clique num aluno para ver cada critério, a evidência encontrada e ajustar a nota.</p>
+                </header>
+
+                <div class="av-resumo" id="av-resumo" hidden></div>
+                <div class="av-tabela-caixa">
+                    <table class="av-tabela" id="av-tabela">
+                        <thead><tr><th scope="col">Aluno</th><th scope="col">Arquivo</th><th scope="col" class="n">Automática</th><th scope="col" class="n">Final</th><th scope="col">Alertas</th><th scope="col">Situação</th></tr></thead>
+                        <tbody id="av-linhas"><tr class="av-vazio"><td colspan="6">Nenhuma planilha carregada.</td></tr></tbody>
+                    </table>
+                </div>
+
+                <div class="av-acoes">
+                    <button class="botao botao-cheio" type="button" id="av-csv" disabled>Exportar notas (.csv)</button>
+                    <button class="botao botao-linha" type="button" id="av-backup" disabled>Salvar ajustes (.json)</button>
+                    <label class="botao botao-linha" for="av-restaurar">Restaurar ajustes<input type="file" id="av-restaurar" accept=".json" hidden></label>
+                    <button class="botao botao-linha av-limpar" type="button" id="av-limpar">Limpar ajustes</button>
+                </div>
+                <p class="av-nota">Os ajustes ficam guardados neste navegador, por nome de arquivo. Para corrigir em outro computador, salve o .json e restaure lá.</p>
+            </div>
+        </section>
+
+        <dialog class="av-detalhe" id="av-detalhe" aria-labelledby="av-det-nome">
+            <form method="dialog" class="av-det-topo">
+                <div>
+                    <p class="av-det-arq" id="av-det-arq"></p>
+                    <h3 id="av-det-nome"></h3>
+                </div>
+                <div class="av-det-nota"><span>final</span><b id="av-det-final">0</b><small id="av-det-auto"></small></div>
+                <button class="av-fechar" value="fechar" aria-label="Fechar">✕</button>
+            </form>
+            <p class="av-det-aviso" id="av-det-aviso" hidden></p>
+            <div class="av-det-corpo" id="av-det-corpo"></div>
+            <label class="av-obs">Observação para o aluno / registro
+                <textarea id="av-det-obs" rows="3"></textarea>
+            </label>
+            <div class="av-det-pe">
+                <label class="av-revisado"><input type="checkbox" id="av-det-rev"> Revisado</label>
+                <button class="botao botao-linha" type="button" id="av-det-zerar">Voltar à nota automática</button>
+                <button class="botao botao-linha" type="button" id="av-det-ant">← Anterior</button>
+                <button class="botao botao-cheio" type="button" id="av-det-prox">Próximo →</button>
+            </div>
+        </dialog>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-inner">
+            <div class="rodape-marca">
+                <svg class="marca-chip" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="8" y="8" width="16" height="16" rx="3" />
+                    <path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4" />
+                    <circle cx="16" cy="16" r="2.6" />
+                </svg>
+                <p>Avaliação dos projetos</p>
+            </div>
+        </div>
+        <p class="rodape-assinatura" aria-hidden="true">MSC-PORTAL · PROJETOS › AVALIAÇÃO · USO DO DOCENTE</p>
+    </footer>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+    <script src="../../comum.js?v=2026.12.14a"></script>
+    <script src="auditoria-benchmark.js?v=2026.12.14a"></script>
+    <script src="avaliacao.js?v=2026.12.14a"></script>
+</body>
+</html>
